@@ -1,0 +1,116 @@
+Index: src/gnuwin32/Makefile
+===================================================================
+--- src/gnuwin32/Makefile	(revision 88117)
++++ src/gnuwin32/Makefile	(working copy)
+@@ -165,7 +165,7 @@
+ 	  uniq $(NM_FILTER) > R0.def
+ 	@$(SED) -e's/@.*//' Rdll.hide | LC_COLLATE=C $(SORT) > R1.def
+ 	@LC_COLLATE=C comm -23 R0.def R1.def >> R.def
+-	$(DLL) -shared $(DLLFLAGS) $($*-DLLFLAGS) -o $@ R.def $^ $($*-DLLLIBS) $(DLLLIBS)
++	$(DLL) -LC:/mdebug -shared $(DLLFLAGS) $($*-DLLFLAGS) -o $@ R.def $^ $($*-DLLLIBS) $(DLLLIBS) -lm
+ 	@$(RM) R.def R0.def R1.def
+ 
+ R.exp: $(OBJS) $(MAINLIBS) $(EXTRALIBS)
+Index: src/gnuwin32/MkRules.rules
+===================================================================
+--- src/gnuwin32/MkRules.rules	(revision 88117)
++++ src/gnuwin32/MkRules.rules	(working copy)
+@@ -226,7 +226,7 @@
+ 
+ ## $($*-LINKFLAGS) is used for Rgui Rterm and Rscript
+ %.exe:
+-	$(LINKER) $(LINKFLAGS) $($*-LINKFLAGS) $(SANOPTS) -o $@ $^ $($*-LIBS) $(LIBS)
++	$(LINKER)  -LC:/mdebug $(LINKFLAGS) $($*-LINKFLAGS) $(SANOPTS) -o $@ $^ $($*-LIBS) $(LIBS) -lm 
+ 
+ ## It does little sense to have $($*-DLLFLAGS) here (and not in etc/Makeconf)
+ ## $($*-DLLLIBS) is used for R and lapack
+@@ -233,7 +233,7 @@
+ %.dll:
+ 	@$(ECHO) EXPORTS > $*.def
+ 	@$(NM) $^ | $(SED) -n $(SYMPAT) $(NM_FILTER) >> $*.def
+-	$(DLL) -shared $(DLLFLAGS) $($*-DLLFLAGS) -o $@ $*.def $^ $($*-DLLLIBS) $(DLLLIBS)
++	$(DLL)  -LC:/mdebug -shared $(DLLFLAGS) $($*-DLLFLAGS) -o $@ $*.def $^ $($*-DLLLIBS) $(DLLLIBS) -lm
+ 	@$(RM) $*.def
+ 
+ ## It does no sense to have $($*-DLLTOOLFLAGS) here, and it is unused.
+Index: src/gnuwin32/fixed/etc/Makeconf
+===================================================================
+--- src/gnuwin32/fixed/etc/Makeconf	(revision 88117)
++++ src/gnuwin32/fixed/etc/Makeconf	(working copy)
+@@ -78,9 +78,9 @@
+ NM = $(BINPREF)$(LLVMPREF)nm
+ RESCOMP = $(BINPREF)$(LLVMPREF)windres $(RC_ARCH)
+ ## MAIN_LD needs to be set by the package
+-LINKER = $(MAIN_LD)
++LINKER = $(MAIN_LD)  -LC:/mdebug
+ ## as a default
+-DLL = $(CC) @SANOPTS@
++DLL = $(CC) -LC:/mdebug @SANOPTS@
+ 
+ ## Things defined in Renviron on Unix
+ SED = sed
+@@ -183,7 +183,7 @@
+ ## we only need this is if it is external, as otherwise link to R
+ LIBINTL =
+ LIBM = -lm
+-LIBR = -L"$(R_HOME)/$(IMPDIR)" -lR
++LIBR = -L"$(R_HOME)/$(IMPDIR)" -lR 
+ LIBS =  -lm
+ ## needed by R CMD config
+ LIBnn = lib
+@@ -213,20 +213,20 @@
+ # SHELL = /bin/sh
+ SHLIB_CFLAGS = 
+ SHLIB_CXXFLAGS = 
+-SHLIB_CXXLD = $(CXX)
++SHLIB_CXXLD = $(CXX) -LC:/mdebug
+ ## ideally -shared -static-libstdc++, but not for gcc 4.2.1
+ SHLIB_CXXLDFLAGS = -shared
+ #SHLIB_CXX98LD = $(CXX98)
+ #SHLIB_CXX98LDFLAGS = -shared
+-SHLIB_CXX11LD = $(CXX11)
++SHLIB_CXX11LD = $(CXX11)  -LC:/mdebug
+ SHLIB_CXX11LDFLAGS = -shared
+-SHLIB_CXX14LD = $(CXX14)
++SHLIB_CXX14LD = $(CXX14)  -LC:/mdebug
+ SHLIB_CXX14LDFLAGS = -shared
+-SHLIB_CXX17LD = $(CXX17)
++SHLIB_CXX17LD = $(CXX17)  -LC:/mdebug
+ SHLIB_CXX17LDFLAGS = -shared
+-SHLIB_CXX20LD = $(CXX20)
++SHLIB_CXX20LD = $(CXX20)  -LC:/mdebug
+ SHLIB_CXX20LDFLAGS = -shared
+-SHLIB_CXX23LD = $(CXX23)
++SHLIB_CXX23LD = $(CXX23)  -LC:/mdebug
+ SHLIB_CXX23LDFLAGS = -shared
+ SHLIB_EXT = .dll
+ SHLIB_FCLD = $(FC)
+@@ -233,8 +233,8 @@
+ ## ideally -shared -static-libgfortran, but not for gcc 4.2.1
+ SHLIB_FCLDFLAGS = -shared
+ SHLIB_FFLAGS = 
+-SHLIB_LD = $(CC) @SANOPTS@
+-SHLIB_LDFLAGS = -shared
++SHLIB_LD = $(CC) -LC:/mdebug @SANOPTS@ 
++SHLIB_LDFLAGS = -shared 
+ SHLIB_LIBADD =
+ SHLIB_LINK = $(SHLIB_LD) -Wl,--export-all-symbols $(SHLIB_LDFLAGS) $(LDFLAGS)
+ SHLIB_OPENMP_CFLAGS = @OPENMP@
+@@ -277,7 +277,7 @@
+ ALL_OBJCFLAGS = $(PKG_OBJCFLAGS) $(CPICFLAGS) $(SHLIB_CFLAGS) $(OBJCFLAGS)
+ ALL_OBJCXXFLAGS = $(PKG_OBJCXXFLAGS) $(CXXPICFLAGS) $(SHLIB_CXXFLAGS) $(OBJCXXFLAGS)
+ ALL_FFLAGS = $(R_XTRA_FFLAGS) $(PKG_FFLAGS) $(FPICFLAGS) $(SHLIB_FFLAGS) $(FFLAGS)
+-ALL_LIBS = $(PKG_LIBS) $(LOCAL_LIBS) $(SHLIB_LIBADD) $(LIBR) $(LIBINTL)
++ALL_LIBS = $(PKG_LIBS) $(LOCAL_LIBS) $(SHLIB_LIBADD) $(LIBR) $(LIBINTL) -lm
+ ## can be overridden by SHLIB
+ P_FCFLAGS = $(PKG_FFLAGS)
+ ALL_FCFLAGS = $(R_XTRA_FFLAGS) $(P_FCFLAGS) $(FPICFLAGS) $(SHLIB_FFLAGS) $(FCFLAGS)
+@@ -318,7 +318,7 @@
+ 
+ ## Not used in R itself
+ %.exe:
+-	$(LINKER) $(LINKFLAGS) $($*-LINKFLAGS) -o $@ $^ $($*-LIBS) $(LOCAL_LIBS) $(LIBS)
++	$(LINKER) $(LINKFLAGS) $($*-LINKFLAGS) -o $@ $^ $($*-LIBS) $(LOCAL_LIBS) $(LIBS) -lm
+ 
+ %.dll:
+ 	@echo EXPORTS > $*.def
