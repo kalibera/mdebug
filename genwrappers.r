@@ -101,7 +101,7 @@ genw <- function(f, ptypes, pars, rtype) {
     }
   }
   
-  p("double", paste0(f,"_debug"), "(", formals, ") {")
+  p(rtype, paste0(f,"_debug"), "(", formals, ") {")
   p("  static", rtype, "(*f)(", ftypes, ") = NULL;")
   p("  static int do_log = -1;")
   if (!void) {

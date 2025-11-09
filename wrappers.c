@@ -794,7 +794,7 @@ double trunc_debug ( double x ) {
   return res; 
 } 
 
-double atanf_debug ( float x ) { 
+float atanf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -818,7 +818,7 @@ double atanf_debug ( float x ) {
   return res; 
 } 
 
-double atanhf_debug ( float x ) { 
+float atanhf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -842,7 +842,7 @@ double atanhf_debug ( float x ) {
   return res; 
 } 
 
-double ceilf_debug ( float x ) { 
+float ceilf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -866,7 +866,7 @@ double ceilf_debug ( float x ) {
   return res; 
 } 
 
-double cosf_debug ( float x ) { 
+float cosf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -890,7 +890,7 @@ double cosf_debug ( float x ) {
   return res; 
 } 
 
-double expf_debug ( float x ) { 
+float expf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -914,7 +914,7 @@ double expf_debug ( float x ) {
   return res; 
 } 
 
-double floorf_debug ( float x ) { 
+float floorf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -938,7 +938,7 @@ double floorf_debug ( float x ) {
   return res; 
 } 
 
-double log10f_debug ( float x ) { 
+float log10f_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -962,7 +962,7 @@ double log10f_debug ( float x ) {
   return res; 
 } 
 
-double log1pf_debug ( float x ) { 
+float log1pf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -986,7 +986,7 @@ double log1pf_debug ( float x ) {
   return res; 
 } 
 
-double logf_debug ( float x ) { 
+float logf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1010,7 +1010,7 @@ double logf_debug ( float x ) {
   return res; 
 } 
 
-double nearbyintf_debug ( float x ) { 
+float nearbyintf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1034,7 +1034,7 @@ double nearbyintf_debug ( float x ) {
   return res; 
 } 
 
-double roundf_debug ( float x ) { 
+float roundf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1058,7 +1058,7 @@ double roundf_debug ( float x ) {
   return res; 
 } 
 
-double sinf_debug ( float x ) { 
+float sinf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1082,7 +1082,7 @@ double sinf_debug ( float x ) {
   return res; 
 } 
 
-double sinhf_debug ( float x ) { 
+float sinhf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1106,7 +1106,7 @@ double sinhf_debug ( float x ) {
   return res; 
 } 
 
-double sqrtf_debug ( float x ) { 
+float sqrtf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1130,7 +1130,7 @@ double sqrtf_debug ( float x ) {
   return res; 
 } 
 
-double tanf_debug ( float x ) { 
+float tanf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1154,7 +1154,7 @@ double tanf_debug ( float x ) {
   return res; 
 } 
 
-double tanhf_debug ( float x ) { 
+float tanhf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1178,7 +1178,7 @@ double tanhf_debug ( float x ) {
   return res; 
 } 
 
-double truncf_debug ( float x ) { 
+float truncf_debug ( float x ) { 
   static float (*f)( float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1442,7 +1442,7 @@ double remainder_debug ( double y,double x ) {
   return res; 
 } 
 
-double atan2f_debug ( float y,float x ) { 
+float atan2f_debug ( float y,float x ) { 
   static float (*f)( float,float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1466,7 +1466,7 @@ double atan2f_debug ( float y,float x ) {
   return res; 
 } 
 
-double fmaxf_debug ( float y,float x ) { 
+float fmaxf_debug ( float y,float x ) { 
   static float (*f)( float,float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1490,7 +1490,7 @@ double fmaxf_debug ( float y,float x ) {
   return res; 
 } 
 
-double fmodf_debug ( float y,float x ) { 
+float fmodf_debug ( float y,float x ) { 
   static float (*f)( float,float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1514,7 +1514,7 @@ double fmodf_debug ( float y,float x ) {
   return res; 
 } 
 
-double nextafterf_debug ( float y,float x ) { 
+float nextafterf_debug ( float y,float x ) { 
   static float (*f)( float,float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1538,7 +1538,7 @@ double nextafterf_debug ( float y,float x ) {
   return res; 
 } 
 
-double powf_debug ( float y,float x ) { 
+float powf_debug ( float y,float x ) { 
   static float (*f)( float,float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1562,7 +1562,7 @@ double powf_debug ( float y,float x ) {
   return res; 
 } 
 
-double remainderf_debug ( float y,float x ) { 
+float remainderf_debug ( float y,float x ) { 
   static float (*f)( float,float ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1586,7 +1586,7 @@ double remainderf_debug ( float y,float x ) {
   return res; 
 } 
 
-double _finite_debug ( double x ) { 
+int _finite_debug ( double x ) { 
   static int (*f)( double ) = NULL; 
   static int do_log = -1; 
   int res; 
@@ -1610,7 +1610,7 @@ double _finite_debug ( double x ) {
   return res; 
 } 
 
-double _fpclass_debug ( double x ) { 
+int _fpclass_debug ( double x ) { 
   static int (*f)( double ) = NULL; 
   static int do_log = -1; 
   int res; 
@@ -1634,7 +1634,7 @@ double _fpclass_debug ( double x ) {
   return res; 
 } 
 
-double ilogb_debug ( double x ) { 
+int ilogb_debug ( double x ) { 
   static int (*f)( double ) = NULL; 
   static int do_log = -1; 
   int res; 
@@ -1682,7 +1682,7 @@ double fma_debug ( double x,double y,double z ) {
   return res; 
 } 
 
-double llrint_debug ( double x ) { 
+long long llrint_debug ( double x ) { 
   static long long (*f)( double ) = NULL; 
   static int do_log = -1; 
   long long res; 
@@ -1706,7 +1706,7 @@ double llrint_debug ( double x ) {
   return res; 
 } 
 
-double llround_debug ( double x ) { 
+long long llround_debug ( double x ) { 
   static long long (*f)( double ) = NULL; 
   static int do_log = -1; 
   long long res; 
@@ -1730,7 +1730,7 @@ double llround_debug ( double x ) {
   return res; 
 } 
 
-double llroundf_debug ( float x ) { 
+long long llroundf_debug ( float x ) { 
   static long long (*f)( float ) = NULL; 
   static int do_log = -1; 
   long long res; 
@@ -1754,7 +1754,7 @@ double llroundf_debug ( float x ) {
   return res; 
 } 
 
-double lrint_debug ( double x ) { 
+long lrint_debug ( double x ) { 
   static long (*f)( double ) = NULL; 
   static int do_log = -1; 
   long res; 
@@ -1778,7 +1778,7 @@ double lrint_debug ( double x ) {
   return res; 
 } 
 
-double lround_debug ( double x ) { 
+long lround_debug ( double x ) { 
   static long (*f)( double ) = NULL; 
   static int do_log = -1; 
   long res; 
@@ -1802,7 +1802,7 @@ double lround_debug ( double x ) {
   return res; 
 } 
 
-double lroundf_debug ( float x ) { 
+long lroundf_debug ( float x ) { 
   static long (*f)( float ) = NULL; 
   static int do_log = -1; 
   long res; 
@@ -1898,7 +1898,7 @@ double remquo_debug ( double x,double y,int* quo ) {
   return res; 
 } 
 
-double remquof_debug ( float x,float y,int* quo ) { 
+float remquof_debug ( float x,float y,int* quo ) { 
   static float (*f)( float,float,int* ) = NULL; 
   static int do_log = -1; 
   float res; 
@@ -1946,7 +1946,7 @@ double modf_debug ( double x,double* iptr ) {
   return res; 
 } 
 
-double modff_debug ( float x,float* iptr ) { 
+float modff_debug ( float x,float* iptr ) { 
   static float (*f)( float,float* ) = NULL; 
   static int do_log = -1; 
   float res; 
